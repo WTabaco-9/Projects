@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <omp.h>
 
 void Summation(size_t SIZE)
 {
@@ -11,31 +12,20 @@ void Summation(size_t SIZE)
     }
 }
 
-void Loop()
+void Setup()
 {
-    while (1)
-    {
-        size_t n;
-        printf("Please enter a number: ");
-        scanf("%i", &n);
-        if (n == 0) 
-        { 
-            return; 
-        }
-        
-        else 
-        { 
-            Summation(n);
-            break; 
-        }
-    }
+    size_t n;
+    printf("Please enter a number: ");
+    scanf("%i", &n);
+    if (n == 0) { return; }
+    else { Summation(n); }
 }
 
 int main(void)
 {
     printf("Summation V1.0\n");
 
-    Loop();
+    Setup();
 
     return 0;
 }
