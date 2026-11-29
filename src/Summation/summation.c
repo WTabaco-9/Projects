@@ -1,20 +1,19 @@
 #include <stdio.h>
-#include <omp.h>
 
-void Summation(size_t SIZE)
+void Summation(unsigned int SIZE)
 {
     int sum = 0;
     for (unsigned int i = 0; i < SIZE; ++i)
     {
         if (i == 0) { continue; }
-        printf("Current Sum: %i\n", i);
+        printf("Current Sum: %i\n", sum);
         sum+=i;
     }
 }
 
 void Setup()
 {
-    size_t n;
+    unsigned int n;
     printf("Please enter a number: ");
     scanf("%i", &n);
     if (n == 0) { return; }
@@ -24,8 +23,6 @@ void Setup()
 int main(void)
 {
     printf("Summation V1.0\n");
-
     Setup();
-
     return 0;
 }
